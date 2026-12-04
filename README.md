@@ -1,12 +1,12 @@
 # Content gate
 
-**What this is:** the *decision rule* (and optional Supabase write) for whether a page may go live.
+**What this is:** a publish check. A page goes live only when three things agree: its public address, a hidden label on the page that repeats that address, and a row for that address in a naming report.
 
-A page goes live only when three things agree: its public address, a hidden label on the page that repeats that address, and a row for that address in a naming report. The report comes from Peec, or from a saved sample when you run this offline. The page itself cannot tell you whether an answer engine named it. The check writes the decision back onto the page: **can go live**, or **held back**, with the reason.
+The report comes from Peec, or from a saved sample when you run offline. The page itself cannot tell you whether an answer engine named it. The check writes the decision back onto the page: **can go live**, or **held back**, with the reason.
 
-This repo is the rule, and the optional database that stores it. The runner that fetches a page, decides, and appends an audit log is [publish-loop](https://github.com/seancmry/publish-loop).
+This public repo is the full story: the rule, the offline lab, and the optional Supabase write. A separate fetch-and-audit runner exists privately for live crawls; you do not need it to understand or run the gate.
 
-Someone publishing a page uses this when "go live" has to be a check. In the sample, the German page is in the report, so it can go live. The English page is not, so it is held.
+In the sample, the German page is in the report, so it can go live. The English page is not, so it is held.
 
 ![A page goes live only when the address, the hidden label, and the report agree](docs/images/overview.png)
 
@@ -74,3 +74,7 @@ Field names and the database function are in `VARIABLE_SCHEMA.md`.
 Eight pages live in a `pages` table on a free Supabase project (Frankfurt). The database stores pages. It does not invent the report. Numbers still come from the saved sample, or from a Peec key later.
 
 `published`, `blocked`, `block_reason`, and `last_peec` are written back onto those rows. Extra `articles` and `checks` views include dummy rows (`saved_where = Dummy`) so the table is easier to read. The SQL function `apply_check` is in `supabase/apply_check.sql`. It is the same rule, stored next to the rows. It does not call Peec.
+
+## License
+
+MIT. See `LICENSE`.
