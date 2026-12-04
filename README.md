@@ -1,5 +1,7 @@
 # Content gate
 
+**What this is:** the *decision rule* (and optional Supabase write) for whether a page may go live.
+
 A page goes live only when three things agree: its public address, a hidden label on the page that repeats that address, and a row for that address in a naming report. The report comes from Peec, or from a saved sample when you run this offline. The page itself cannot tell you whether an answer engine named it. The check writes the decision back onto the page: **can go live**, or **held back**, with the reason.
 
 This repo is the rule, and the optional database that stores it. The runner that fetches a page, decides, and appends an audit log is [publish-loop](https://github.com/seancmry/publish-loop).
